@@ -100,6 +100,21 @@ Shadow books are candidate strategies that aren't traded. They're rebuilt from p
 | Trend filter on the core | Core SPY/IEF move to T-bills while their 12-month return trails T-bills | Passed its test (worst fall −35% → −21%); awaiting a decision |
 | Greedy: SSO, QLD, TQQQ | A 2x or 3x leveraged ETF while its index is above the 200-day average, T-bills otherwise | Historical worst falls of −59% to −90% |
 
+## Judging a market move
+
+The **Real move or noise?** card, on the Portfolio and Market scan pages, finds the S&P 500's largest fall or rise in the last 21 trading days (3% or more) and checks it four independent ways (`leveledge.mood`, `/api/mood`):
+
+| Check | Confirms the move when | Data |
+|---|---|---|
+| Size | It's at least 2× a normal swing over the same number of days, with volatility measured before the move began | S&P 500 closes since 1990; also reports how often a move that large has happened |
+| Breadth | At least 70% of the 100 major stocks and funds moved the same way over the same days | The daily-scan universe |
+| Fear | For a fall, the VIX peaked above its 80th percentile since 1990 | CBOE VIX |
+| News tone | The SF Fed's Daily News Sentiment Index shifted at least half a normal month's variation (0.046) in the same direction | FRBSF index (published weekly) |
+
+Three or four agreeing checks make it "a real selloff" (or rally); two, "probably real"; fewer, "mostly noise". Live market headlines from the major index funds are scored with VADER plus a finance vocabulary (`FINANCE_LEXICON`) and shown as examples, but not counted: single headlines are noisy, and personal-finance stories are filtered out.
+
+The card describes a move; it doesn't forecast the next one. News sentiment failed as a timing signal (`benchmarks/news_sentiment.py`), and so did every warning signal in `benchmarks/regime_research.py`.
+
 ## Reading the market outlook
 
 The Portfolio tab's outlook card forecasts how far the S&P 500 may move over 1 week, 1 month and 3 months. It averages three volatility models (VIX-implied, HAR on daily ranges, and GJR-GARCH with filtered historical simulation). Tested every Friday since 2000, its 80% ranges held 81–84% of outcomes. It forecasts the size of moves, not their direction, and it carries no buy or sell signal.

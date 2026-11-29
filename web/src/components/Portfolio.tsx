@@ -5,6 +5,7 @@ import { fmtIsoDay, fmtMoney, fmtNum, fmtRate, fmtSignedPct } from "../format";
 import { XYChart, type Series } from "./XYChart";
 import { OutlookCard } from "./Outlook";
 import { Term } from "./Term";
+import { MoodCard } from "./MoodCard";
 
 const NAMES: Record<SeriesKey, string> = {
   book: "This portfolio",
@@ -87,6 +88,8 @@ export function Portfolio() {
       )}
 
       {data ? <KeyPoints t={t} live={live} bt={bt} /> : <section className="card keypoints"><div className="skeleton" style={{ height: 96 }} aria-label="Loading key points" /></section>}
+
+      <MoodCard />
 
       <div className="grid-main">
         <div className="side main-col">

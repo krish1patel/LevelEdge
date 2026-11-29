@@ -374,3 +374,21 @@ export type Scan =
   | { status: "empty" | "not_configured" | "error"; message: string };
 
 export const getScan = () => call<Scan>("/api/scan");
+
+export interface MoodHeadline { title: string; published: string; source: string; score: number; tone: "negative" | "positive" | "neutral" }
+export interface Mood {
+  status?: "error"; message?: string;
+  as_of: string; spx: number;
+  move: null | { start: string; end: string; move: number; days: number; start_level: number; end_level: number; since_end: number };
+  verdict: { label: string; agree: number; of: number; text: string; disagree?: string[] };
+  checks: {
+    size?: { normal_swing: number; z: number; frequency: number; level: string; passes: boolean };
+    breadth?: { n: number; same_direction: number | null; median_move: number | null; above_50d_now: number; passes: boolean };
+    fear?: { peak: number; peak_pct: number; now: number; now_pct: number; before: number; passes: boolean };
+    news?: { latest_date: string; latest: number; percentile: number; before: number; change_since_move: number; change_z: number;
+             headlines: null | { n: number; negative: number; positive: number; neutral: number; net: number | null; scanned: number; items: MoodHeadline[] };
+             passes: boolean };
+  };
+  history?: { date: string; close: number }[];
+}
+export const getMood = () => call<Mood>("/api/mood");

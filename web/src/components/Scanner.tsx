@@ -3,6 +3,7 @@ import { AlertCircle, ArrowDown, ArrowUp } from "lucide-react";
 import { getScan, type Scan, type ScanRow } from "../api";
 import { fmtIsoDay, fmtSignedPct } from "../format";
 import { Term } from "./Term";
+import { MoodCard } from "./MoodCard";
 
 type Ok = Extract<Scan, { status: "ok" }>;
 type SortKey = "ticker" | "ret_1d" | "swing" | "p_up" | "vol_pct" | "vs_sma200" | "from_high";
@@ -33,6 +34,7 @@ export function Scanner() {
           100 charts by hand.
         </p>
       </section>
+      <MoodCard />
       {!d && <section className="card"><div className="skeleton" style={{ height: 220 }} aria-label="Loading the market scan" /></section>}
       {d && d.status !== "ok" && (
         <div className="banner" data-tone={d.status === "error" ? "error" : undefined} role={d.status === "error" ? "alert" : "status"}>

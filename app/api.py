@@ -581,6 +581,20 @@ def api_scan():
         return {"status": "error", "message": f"Couldn't load the market scan: {e}"}
 
 
+def _mood() -> dict:
+    from leveledge import mood
+    return mood.market_mood()
+
+
+@app.get("/api/mood")
+def api_mood():
+    """Real move or noise: four independent checks on the S&P 500's latest big move."""
+    try:
+        return _clean(_cached("mood", 1800, _mood))
+    except Exception as e:  # noqa: BLE001
+        return {"status": "error", "message": f"Couldn't check the latest move: {e}"}
+
+
 @app.get("/api/outlook")
 def api_outlook():
     try:
